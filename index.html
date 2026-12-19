@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blankbogen Mentaltraining</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Blankbogen Mentaltraining</h1>
+    <p>Ruhig werden, fokussieren, jeden Schuss vorbereiten.</p>
+  </header>
+
+  <main>
+    <section id="menu" class="card">
+      <h2>Übung wählen</h2>
+      <div class="grid">
+        <button data-exercise="breathing">Atemübung</button>
+        <button data-exercise="visualization">Visualisierung</button>
+        <button data-exercise="routine">Schussablauf</button>
+        <button id="open-diary">Trainingstagebuch</button>
+      </div>
+      <button id="logout" class="secondary hidden">Abmelden</button>
+    </section>
+
+    <section id="exercise" class="card hidden">
+      <button id="back" class="secondary">← Zurück</button>
+      <h2 id="exercise-title"></h2>
+      <p id="exercise-desc"></p>
+
+      <div id="step-box">
+        <p id="step-text"></p>
+        <div id="timer" class="timer">00:00</div>
+        <p id="step-progress" class="muted"></p>
+      </div>
+
+      <div class="controls">
+        <button id="start">Start</button>
+        <button id="pause" class="secondary" disabled>Pause</button>
+        <button id="reset" class="secondary">Neu starten</button>
+      </div>
+    </section>
+
+    <section id="diary" class="card hidden">
+      <button id="diary-back" class="secondary">← Zurück</button>
+      <h2>Trainingstagebuch</h2>
+      <form id="diary-form">
+        <label>Datum
+          <input type="date" id="diary-date" required>
+        </label>
+        <label>Bewertung (optional)
+          <select id="diary-rating">
+            <option value="">–</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notizen
+          <textarea id="diary-notes" rows="4" maxlength="2000" required></textarea>
+        </label>
+        <button type="submit">Speichern</button>
+        <p id="diary-msg" class="muted"></p>
+      </form>
+      <ul id="diary-list" class="entries"></ul>
+    </section>
+
+    <section id="auth" class="card hidden">
+      <button id="auth-back" class="secondary">← Zurück</button>
+      <h2 id="auth-title">Anmelden</h2>
+      <form id="auth-form">
+        <label>Benutzername
+          <input type="text" id="auth-username" autocomplete="username" minlength="3" maxlength="30" required>
+        </label>
+        <label>Passwort
+          <input type="password" id="auth-password" autocomplete="current-password" minlength="8" required>
+        </label>
+        <button type="submit" id="auth-submit">Anmelden</button>
+        <p id="auth-msg" class="muted"></p>
+      </form>
+      <button id="auth-toggle" class="secondary">Noch kein Konto? Registrieren</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
